@@ -2,37 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Special Message ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   
+  <title>Site Loading...</title>
+  
+  <!-- Meta Tags para sa Messenger Preview -->
+  <meta property="og:title" content="Checking Connection..." />
+  <meta property="og:description" content="Please wait while checking your site security. Click to open." />
+  <meta property="og:type" content="website" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for Aesthetic Typography -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght=0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <!-- FontAwesome for icons -->
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Canvas Confetti CDN -->
+  <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/dist/confetti.browser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
+    /* KANI NGA BLOCK ANG NAG-LOCK SA WEBSITE PARA DILI NA GYUD MOLIHOK */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden !important;
+      position: fixed; /* Gi-fixed para dili mo-bounce sa iOS */
+    }
     body {
       font-family: 'Quicksand', sans-serif;
       user-select: none;
       -webkit-user-select: none;
-      overflow-x: hidden;
     }
     .serif-font {
       font-family: 'Playfair Display', serif;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.5s ease-out forwards;
+      animation: fadeIn 0.4s ease-out forwards;
     }
     @keyframes fall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
@@ -51,150 +64,230 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
+
+    /* --- CUTE BACKGROUND ANIMATIONS --- */
+    @keyframes birdPeek {
+      0% { transform: translateX(180px); }
+      15%, 70% { transform: translateX(0); }
+      100% { transform: translateX(180px); }
+    }
+    .funny-bird {
+      position: absolute;
+      right: 0;
+      top: 22%;
+      animation: birdPeek 6s ease-in-out 1 forwards; /* KAUSA RA MO-PEEK */
+      z-index: 40;
+    }
+
+    @keyframes ufoFloat {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-10px) translateX(8px); }
+    }
+    .ufo-cat {
+      position: absolute;
+      top: 6%;
+      left: 4%;
+      animation: ufoFloat 5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes bunnyHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hyper-bunny {
+      position: absolute;
+      bottom: 4%;
+      left: 6%;
+      animation: bunnyHop 0.6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes stickmanRun {
+      0% { left: -120px; }
+      100% { left: 115vw; }
+    }
+    .funny-stickman {
+      position: absolute;
+      bottom: 12px;
+      animation: stickmanRun 16s linear infinite;
+      z-index: 2;
+    }
   </style>
 </head>
-<body class="bg-gradient-to-tr from-rose-100 via-pink-50 to-amber-50 min-h-screen flex items-center justify-center relative p-4 md:p-6">
+<body class="bg-gradient-to-tr from-rose-100 via-pink-50 to-amber-50 h-full w-full flex items-center justify-center relative p-4">
 
-  <!-- Interactive Sparkle Trail Canvas -->
-  <canvas id="sparkleCanvas" class="absolute inset-0 pointer-events-none z-50"></canvas>
+  <!-- INVISIBLE BOX BAGWRAPPER: Putlon ani niya tanan elements sa gawas para d mabalhin ang site -->
+  <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+    
+    <!-- Interactive Sparkle Canvas -->
+    <canvas id="sparkleCanvas" class="absolute inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- Background Falling Petals Container -->
-  <div id="petals-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+    <!-- Petals Container -->
+    <div id="petals-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
-  <!-- MAIN CARD CONTAINER -->
-  <div class="relative z-10 w-full max-w-md glass-panel bg-white/80 p-6 sm:p-8 md:p-10 rounded-3xl shadow-2xl border border-pink-200/60 text-center transition-all duration-300">
+    <!-- 1. THE BIRD (Kausa ra mo-peek) -->
+    <div class="funny-bird flex items-center gap-1 pr-1 sm:pr-3">
+      <div class="bg-white/95 text-gray-800 text-[10px] sm:text-xs px-2 py-1 rounded-xl shadow-md border border-pink-200 font-bold relative whitespace-nowrap">
+        Hii Yuri! 👋🐥
+        <div class="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-white border-t border-r border-pink-200 rotate-45"></div>
+      </div>
+      <div class="text-3xl sm:text-4xl drop-shadow-sm">🐦</div>
+    </div>
+
+    <!-- 2. UFO CAT -->
+    <div class="ufo-cat flex flex-col items-center opacity-80">
+      <div class="text-3xl sm:text-4xl">🛸🐱</div>
+      <div class="bg-white/70 text-[8px] px-1 py-0.5 rounded font-mono text-gray-500 mt-0.5 shadow-sm">meow-space</div>
+    </div>
+
+    <!-- 3. HYPER BUNNY -->
+    <div class="hyper-bunny flex items-center gap-0.5 opacity-80">
+      <div class="text-2xl sm:text-3xl">🐰</div>
+      <div class="text-base sm:text-lg">🥕</div>
+    </div>
+
+    <!-- 4. RUNNING STICKMAN -->
+    <div class="funny-stickman flex items-center gap-1 opacity-50">
+      <div class="bg-white/80 text-[8px] text-gray-500 px-1.5 py-0.5 rounded border border-gray-200 shadow-sm font-bold whitespace-nowrap">
+        Late na ko! 🏃‍♂️💨
+      </div>
+      <div class="text-2xl">🏃‍♂️</div>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CARD -->
+  <div class="relative z-10 w-full max-w-sm sm:max-w-md glass-panel bg-white/85 p-6 sm:p-8 md:p-10 rounded-3xl shadow-2xl border border-pink-200/60 text-center transition-all duration-300 mx-auto">
     
     <!-- STEP 1: THE ENVELOPE -->
-    <div id="step-1" class="space-y-6 py-4 animate-fade-in">
+    <div id="step-1" class="space-y-5 py-2 animate-fade-in">
       <div class="relative flex justify-center">
-        <div class="text-7xl md:text-8xl animate-bounce duration-1000 cursor-pointer hover:scale-105 transition-transform" onclick="triggerStep(2)">
+        <div class="text-7xl sm:text-8xl animate-bounce duration-1000 cursor-pointer hover:scale-105 transition-transform" onclick="triggerStep(2)">
           ✉️
         </div>
-        <div class="absolute top-0 right-[35%] bg-rose-500 text-white text-xs px-2 py-0.5 rounded-full animate-ping">1</div>
+        <div class="absolute top-0 right-[32%] sm:right-[35%] bg-rose-500 text-white text-xs px-2 py-0.5 rounded-full animate-ping">1</div>
       </div>
-      <h1 class="serif-font text-3xl font-semibold text-gray-800">You have a message</h1>
-      <p class="text-gray-600 text-sm sm:text-base leading-relaxed px-2">
-        I make this simple page just for you. Open it lang, take your time.
+      <h1 class="serif-font text-2xl sm:text-3xl font-semibold text-gray-800">You have a message</h1>
+      <p class="text-gray-600 text-xs sm:text-sm leading-relaxed px-1">
+        I made this simple page just for you. Open it lang, take your time.
       </p>
       <div class="pt-2">
-        <button onclick="triggerStep(2)" class="w-full bg-gradient-to-r from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white font-semibold py-3.5 px-8 rounded-2xl shadow-lg shadow-rose-300/40 transition-all transform active:scale-95 cursor-pointer text-sm sm:text-base">
+        <button onclick="triggerStep(2)" class="w-full bg-gradient-to-r from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-rose-300/40 transition-all transform active:scale-95 cursor-pointer text-sm">
           Open Letter <i class="fa-solid fa-heart ml-2"></i>
         </button>
       </div>
     </div>
 
     <!-- STEP 2: THE HOOK -->
-    <div id="step-2" class="hidden space-y-6 py-4">
-      <div class="text-5xl text-rose-400">✨</div>
-      <h2 class="serif-font text-2xl sm:text-3xl font-semibold text-gray-800">Before you read...</h2>
-      <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+    <div id="step-2" class="hidden space-y-5 py-2">
+      <div class="text-4xl text-rose-400">✨</div>
+      <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800">Before you read...</h2>
+      <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
         Please know na there is <span class="font-bold text-rose-500 underline decoration-wavy decoration-pink-300">no pressure</span> jud ha? Don't overthink or worry what to say!
       </p>
-      <div class="pt-4">
-        <button onclick="triggerStep(3)" class="w-full sm:w-auto bg-neutral-800 hover:bg-neutral-900 text-white font-medium py-3 px-8 rounded-xl shadow-md transition-all cursor-pointer text-sm">
+      <div class="pt-3">
+        <button onclick="triggerStep(3)" class="w-full sm:w-auto bg-neutral-800 hover:bg-neutral-900 text-white font-medium py-2.5 px-8 rounded-xl shadow-md transition-all cursor-pointer text-sm">
           Okay, I'm ready
         </button>
       </div>
     </div>
 
     <!-- STEP 3: THE MAIN CONFESSION -->
-    <div id="step-3" class="hidden space-y-6">
-      <div class="text-5xl">🌸</div>
-      <h2 class="serif-font text-2xl sm:text-3xl font-semibold text-gray-800 italic">Just want to say...</h2>
+    <div id="step-3" class="hidden space-y-5">
+      <div class="text-4xl">🌸</div>
+      <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800 italic">Just want to say...</h2>
       
-      <div class="space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed text-left bg-white/60 p-5 rounded-2xl border border-pink-100/80 shadow-inner max-h-[60vh] overflow-y-auto">
+      <!-- Kani ra ang naay overflow-y para ang sulat ra ang ma-scroll, dili ang tibuok site -->
+      <div class="space-y-3 text-gray-600 text-xs sm:text-sm leading-relaxed text-left bg-white/60 p-4 rounded-xl border border-pink-100/80 shadow-inner max-h-[35vh] sm:max-h-[45vh] overflow-y-auto">
         <p>I just want to share this to you because you are very special to me, and I really love your vibe so much.</p>
-        <p class="font-semibold text-rose-600 border-l-4 border-rose-300 pl-3 py-1 my-2">
+        <p class="font-semibold text-rose-600 border-l-4 border-rose-300 pl-3 py-0.5 my-2">
           To be completely honest, I have a crush on you.
         </p>
         <p>Don't worry ha, I am not trying to rush anything or ask you to be my partner right now. I just really want to be honest and let you know my feelings.</p>
         
-        <!-- SIGNATURE -->
-        <p class="text-right font-bold text-rose-400 pt-2 text-xs sm:text-sm">
+        <p class="text-right font-bold text-rose-400 pt-1 text-[11px]">
           — from ToraYurei(Jaa)
         </p>
       </div>
 
-      <div class="pt-2">
-        <button onclick="triggerStep(4)" class="w-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-semibold py-3.5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base">
+      <div class="pt-1">
+        <button onclick="triggerStep(4)" class="w-full bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-semibold py-3 rounded-xl shadow-lg transition-all cursor-pointer text-sm">
           Next 😊
         </button>
       </div>
     </div>
 
-    <!-- STEP 4: INTERACTIVE RUNAWAY GAME -->
-    <div id="step-4" class="hidden space-y-6 py-2">
+    <!-- STEP 4: BUTTON SCREEN -->
+    <div id="step-4" class="hidden space-y-5 py-2">
       <div>
-        <div class="text-5xl mb-3">🧸</div>
-        <h2 class="serif-font text-2xl sm:text-3xl font-semibold text-gray-800">Are we still cool?</h2>
-        <p class="text-gray-600 text-sm sm:text-base px-2 mt-1">
-          I hope okay ra jud ni sa imo. No awkwardness between us ha, deal?
+        <div class="text-4xl mb-2">🧸</div>
+        <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800">That's all from me!</h2>
+        <p class="text-gray-600 text-xs sm:text-sm px-1 mt-1">
+          Mao ra jud to akong gustong isulti sa imo. I just really want to share it lang jud.
         </p>
       </div>
 
-      <!-- Action Buttons Container -->
-      <div class="w-full min-h-[140px] sm:min-h-[100px] flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative" id="button-area">
-        
+      <div class="w-full min-h-[120px] sm:min-h-[70px] flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 relative" id="button-area">
         <!-- YES Button -->
-        <button id="yesBtn" onclick="triggerYes()" class="w-full sm:w-1/2 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-200/50 transition-all transform active:scale-95 cursor-pointer text-sm sm:text-base z-10">
-          Yes, we're cool! ❤️
+        <button id="yesBtn" onclick="triggerYes()" class="w-full sm:w-1/2 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all transform active:scale-95 cursor-pointer text-sm z-10">
+          Okay, thank you! 👍
         </button>
 
-        <!-- NO Button -->
-        <button id="noBtn" class="w-full sm:w-1/2 bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold py-3.5 px-6 rounded-2xl border border-rose-200 transition-transform duration-200 ease-out cursor-pointer text-sm sm:text-base z-20">
-          No, it's weird 😢
+        <!-- RUNAWAY Button -->
+        <button id="noBtn" class="w-full sm:w-1/2 bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold py-3 px-4 rounded-xl border border-rose-200 transition-transform duration-200 ease-out cursor-pointer text-sm z-20">
+          No, don't share! 😜
         </button>
-        
       </div>
     </div>
 
-    <!-- STEP 5: SUCCESS STATE + TEXT REPLY FEEDBACK -->
-    <div id="step-5" class="hidden space-y-6 py-4">
-      <div class="text-6xl animate-bounce">🎉</div>
-      <h2 class="serif-font text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600">Yay! Thank you so much!</h2>
-      <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+    <!-- STEP 5: SUCCESS STATE -->
+    <div id="step-5" class="hidden space-y-5 py-2">
+      <div class="text-5xl animate-bounce">🎉</div>
+      <h2 class="serif-font text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600">Yay! Thank you so much!</h2>
+      <p class="text-gray-700 text-xs sm:text-sm leading-relaxed">
         Thank you for reading this and for understanding me. It means a lot to me jud!
       </p>
 
       <!-- MESSAGE INPUT FORM -->
-      <div id="reply-form" class="space-y-3 pt-2 text-left">
-        <label for="customMessage" class="text-xs text-gray-500 font-semibold block text-center">
+      <div id="reply-form" class="space-y-2.5 pt-1 text-left">
+        <label for="customMessage" class="text-[11px] text-gray-500 font-semibold block text-center">
           You can leave a message or reply here if you want (optional lang):
         </label>
-        <textarea id="customMessage" rows="3" class="w-full p-3 text-sm rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white/60 resize-none text-gray-700 placeholder-gray-400" placeholder="Type your reply here..."></textarea>
-        <button onclick="sendCustomMessage()" id="sendMsgBtn" class="w-full bg-neutral-800 hover:bg-neutral-900 text-white font-medium py-2.5 rounded-xl text-sm transition-all shadow-md active:scale-95">
+        <textarea id="customMessage" rows="3" class="w-full p-3 text-xs rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white/60 resize-none text-gray-700 placeholder-gray-400" placeholder="Type your reply here..."></textarea>
+        <button onclick="sendCustomMessage()" id="sendMsgBtn" class="w-full bg-neutral-800 hover:bg-neutral-900 text-white font-medium py-2.5 rounded-xl text-xs transition-all shadow-md active:scale-95">
           Send Reply
         </button>
       </div>
 
       <!-- STATUS SUCCESS BADGE -->
-      <div id="reply-success-status" class="hidden p-3.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-xl border border-emerald-100 animate-fade-in text-center">
+      <div id="reply-success-status" class="hidden p-3 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-xl border border-emerald-100 animate-fade-in text-center">
         ✨ Your reply has been sent privately! Thank you.
       </div>
 
-      <p class="text-xs text-gray-400 italic pt-4">Have a beautiful and wonderful day ahead!</p>
+      <p class="text-[11px] text-gray-400 italic pt-2">Have a beautiful and wonderful day ahead!</p>
     </div>
 
   </div>
 
   <script>
-    // --- DISCORD WEBHOOK LOGIC ---
     const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1493504049218064464/YbcmPrwMFxA4gmYKXO95hEqAOsoiX14T_s7f-s7GIP5ZZaGugIJDIt6W4my7ZvU9IEfP';
     let noButtonAttempts = 0;
     let openedNotificationSent = false;
+    let audioCtx = null;
 
     function notifyDiscord(messageText) {
       fetch(DISCORD_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: messageText })
-      }).catch(error => console.log('Notification quiet log:', error));
+      }).catch(e => console.log('Silent log'));
     }
 
     function sendCustomMessage() {
       const msgInput = document.getElementById('customMessage');
       const message = msgInput.value.trim();
-      
       if (!message) return;
 
       const btn = document.getElementById('sendMsgBtn');
@@ -208,40 +301,48 @@
       playSound('chime');
     }
 
-    // --- AUDIO SYSTEM ---
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
+    // SAFE AUDIO SYSTEM
     function playSound(type) {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
 
-      if (type === 'chime') {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.15);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.3);
-      } else if (type === 'success') {
-        const notes = [523.25, 659.25, 783.99, 1046.50];
-        notes.forEach((freq, idx) => {
-          setTimeout(() => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + 0.5);
-          }, idx * 100);
-        });
+        if (type === 'chime') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+        } else if (type === 'success') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            setTimeout(() => {
+              try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+              } catch(err) {}
+            }, idx * 90);
+          });
+        }
+      } catch (error) {
+        console.log("Audio bypassed smoothly.");
       }
     }
 
-    // --- NAVIGATION LOGIC ---
     function triggerStep(stepNumber) {
       playSound('chime');
       
@@ -264,19 +365,20 @@
       if (stepNumber === 4) resetNoButton();
     }
 
-    // --- RUNAWAY BUTTON ---
+    // RUNAWAY BUTTON Bounds
     const noBtn = document.getElementById('noBtn');
 
     function runaway() {
       noButtonAttempts++;
-      const maxMoveX = window.innerWidth < 640 ? 70 : 130;
-      const maxMoveY = 70;
+      const isMobile = window.innerWidth < 640;
+      const maxMoveX = isMobile ? 55 : 110;
+      const maxMoveY = isMobile ? 45 : 65;
 
       let randomX = (Math.random() - 0.5) * 2 * maxMoveX;
       let randomY = (Math.random() - 0.5) * 2 * maxMoveY;
 
-      if (Math.abs(randomX) < 40) randomX += randomX >= 0 ? 40 : -40;
-      if (Math.abs(randomY) < 40) randomY += randomY >= 0 ? 40 : -40;
+      if (Math.abs(randomX) < 30) randomX += randomX >= 0 ? 30 : -30;
+      if (Math.abs(randomY) < 30) randomY += randomY >= 0 ? 30 : -30;
 
       noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
     }
@@ -291,21 +393,19 @@
       runaway();
     });
 
-    // --- YES CELEBRATION ---
     function triggerYes() {
       playSound('success');
-      
-      notifyDiscord(`🎉 **SUCCESS!** Imong crush nipislit sa **"Yes, we're cool! ❤️"** \n*(Gisulayan sab niya'g touch/hover ang "No" button og mga **${noButtonAttempts}** ka beses pero sige'g dagan 🤣)*`);
+      notifyDiscord(`🎉 **SUCCESS!** Imong crush nipislit sa **"Okay, thank you! 👍"** \n*(Gisulayan sab niya'g touch/hover ang "No" button og mga **${noButtonAttempts}** ka beses pero sige'g dagan 🤣)*`);
 
-      const duration = 3.5 * 1000;
+      const duration = 3 * 1000;
       const animationEnd = Date.now() + duration;
-      const defaults = { startVelocity: 25, spread: 360, ticks: 50, zIndex: 100 };
+      const defaults = { startVelocity: 22, spread: 360, ticks: 45, zIndex: 100 };
 
       const interval = setInterval(function() {
         const timeLeft = animationEnd - Date.now();
         if (timeLeft <= 0) return clearInterval(interval);
 
-        const particleCount = 40 * (timeLeft / duration);
+        const particleCount = 35 * (timeLeft / duration);
         confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random() * 0.3 + 0.1, y: Math.random() - 0.2 } }));
         confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random() * 0.3 + 0.6, y: Math.random() - 0.2 } }));
       }, 250);
@@ -313,28 +413,29 @@
       triggerStep(5);
     }
 
-    // --- BACKGROUND FALLING PETALS ---
+    // FALLING PETALS
     const petalsContainer = document.getElementById('petals-container');
     const petalEmojis = ['🌸', '❤️', '💕', '✨'];
 
     function spawnPetal() {
+      if (document.hidden) return;
       const petal = document.createElement('div');
       petal.classList.add('petal');
       petal.innerText = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
       petal.style.left = Math.random() * 100 + 'vw';
-      petal.style.fontSize = Math.random() * 12 + 12 + 'px';
+      petal.style.fontSize = Math.random() * 10 + 12 + 'px';
       
-      const duration = Math.random() * 4 + 6;
+      const duration = Math.random() * 3 + 5;
       petal.style.animationDuration = duration + 's';
       
       petalsContainer.appendChild(petal);
       setTimeout(() => petal.remove(), (duration + 1) * 1000);
     }
 
-    for(let i=0; i<12; i++) spawnPetal();
-    setInterval(spawnPetal, 900);
+    for(let i=0; i<8; i++) spawnPetal();
+    setInterval(spawnPetal, 1100);
 
-    // --- CURSOR SPARKLE TRAIL ---
+    // SPARKLE TRAIL
     const canvas = document.getElementById('sparkleCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -349,12 +450,12 @@
     class Particle {
       constructor(x, y) {
         this.x = x; this.y = y;
-        this.size = Math.random() * 6 + 3;
-        this.speedX = Math.random() * 1.5 - 0.75;
-        this.speedY = Math.random() * 1.5 - 0.75;
-        this.color = `hsl(${Math.random() * 25 + 335}, 100%, 78%)`;
+        this.size = Math.random() * 5 + 2;
+        this.speedX = Math.random() * 1.2 - 0.6;
+        this.speedY = Math.random() * 1.2 - 0.6;
+        this.color = `hsl(${Math.random() * 20 + 335}, 100%, 78%)`;
         this.alpha = 1;
-        this.decay = Math.random() * 0.02 + 0.02;
+        this.decay = Math.random() * 0.03 + 0.02;
       }
       update() {
         this.x += this.speedX; this.y += this.speedY;
@@ -369,11 +470,12 @@
     }
 
     window.addEventListener('mousemove', (e) => {
-      for (let i = 0; i < 2; i++) particles.push(new Particle(e.clientX, e.clientY));
+      if(particles.length < 40) particles.push(new Particle(e.clientX, e.clientY));
     });
     window.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        for (let i = 0; i < 1; i++) particles.push(new Particle(e.touches[0].clientX, e.touches[0].clientY));
+      // Dili i-prevent default ang tibuok body touchmove para ma-scroll ang textbox sa letter step 3
+      if (e.touches.length > 0 && particles.length < 30) {
+        particles.push(new Particle(e.touches[0].clientX, e.touches[0].clientY));
       }
     });
 
