@@ -23,14 +23,13 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/dist/confetti.browser.min.js"></script>
 
   <style>
-    /* KANI NGA BLOCK ANG NAG-LOCK SA WEBSITE PARA DILI NA GYUD MOLIHOK */
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden !important;
-      position: fixed; /* Gi-fixed para dili mo-bounce sa iOS */
+      position: fixed;
     }
     body {
       font-family: 'Quicksand', sans-serif;
@@ -75,7 +74,7 @@
       position: absolute;
       right: 0;
       top: 22%;
-      animation: birdPeek 6s ease-in-out 1 forwards; /* KAUSA RA MO-PEEK */
+      animation: birdPeek 6s ease-in-out 1 forwards;
       z-index: 40;
     }
 
@@ -117,7 +116,7 @@
 </head>
 <body class="bg-gradient-to-tr from-rose-100 via-pink-50 to-amber-50 h-full w-full flex items-center justify-center relative p-4">
 
-  <!-- INVISIBLE BOX BAGWRAPPER: Putlon ani niya tanan elements sa gawas para d mabalhin ang site -->
+  <!-- INVISIBLE BOX BAGWRAPPER -->
   <div class="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
     
     <!-- Interactive Sparkle Canvas -->
@@ -126,7 +125,7 @@
     <!-- Petals Container -->
     <div id="petals-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
-    <!-- 1. THE BIRD (Kausa ra mo-peek) -->
+    <!-- 1. THE BIRD -->
     <div class="funny-bird flex items-center gap-1 pr-1 sm:pr-3">
       <div class="bg-white/95 text-gray-800 text-[10px] sm:text-xs px-2 py-1 rounded-xl shadow-md border border-pink-200 font-bold relative whitespace-nowrap">
         Hii Yuri! 👋🐥
@@ -194,18 +193,19 @@
       </div>
     </div>
 
-    <!-- STEP 3: THE MAIN CONFESSION -->
+    <!-- STEP 3: THE MAIN CONFESSION (Simple and Casual) -->
     <div id="step-3" class="hidden space-y-5">
       <div class="text-4xl">🌸</div>
       <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800 italic">Just want to say...</h2>
       
-      <!-- Kani ra ang naay overflow-y para ang sulat ra ang ma-scroll, dili ang tibuok site -->
       <div class="space-y-3 text-gray-600 text-xs sm:text-sm leading-relaxed text-left bg-white/60 p-4 rounded-xl border border-pink-100/80 shadow-inner max-h-[35vh] sm:max-h-[45vh] overflow-y-auto">
-        <p>I just want to share this to you because you are very special to me, and I really love your vibe so much.</p>
+        <p>Hi Yuri! I just want to share something simple with you. No heavy drama, just want to be honest.</p>
+        
         <p class="font-semibold text-rose-600 border-l-4 border-rose-300 pl-3 py-0.5 my-2">
-          To be completely honest, I have a crush on you.
+          I like you for 4 years. You're the first girl I like. 🌸
         </p>
-        <p>Don't worry ha, I am not trying to rush anything or ask you to be my partner right now. I just really want to be honest and let you know my feelings.</p>
+        
+        <p>Please don't feel awkward or pressured ha! I really don't mean to ask you to be my partner or anything like that. I am just confessing because I wanted to let it out. No need to worry or overthink what to say at all!</p>
         
         <p class="text-right font-bold text-rose-400 pt-1 text-[11px]">
           — from ToraYurei(Jaa)
@@ -223,21 +223,21 @@
     <div id="step-4" class="hidden space-y-5 py-2">
       <div>
         <div class="text-4xl mb-2">🧸</div>
-        <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800">That's all from me!</h2>
+        <h2 class="serif-font text-xl sm:text-2xl font-semibold text-gray-800">Thank you for reading!</h2>
         <p class="text-gray-600 text-xs sm:text-sm px-1 mt-1">
-          Mao ra jud to akong gustong isulti sa imo. I just really want to share it lang jud.
+          Mao ra jud to akong gustong ipahungaw. No need to feel awkward, safe ra jud ni! 😄
         </p>
       </div>
 
       <div class="w-full min-h-[120px] sm:min-h-[70px] flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 relative" id="button-area">
         <!-- YES Button -->
         <button id="yesBtn" onclick="triggerYes()" class="w-full sm:w-1/2 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all transform active:scale-95 cursor-pointer text-sm z-10">
-          Okay, thank you! 👍
+          Okay, noted! Haha 👍
         </button>
 
         <!-- RUNAWAY Button -->
         <button id="noBtn" class="w-full sm:w-1/2 bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold py-3 px-4 rounded-xl border border-rose-200 transition-transform duration-200 ease-out cursor-pointer text-sm z-20">
-          No, don't share! 😜
+          No comment! 🤫
         </button>
       </div>
     </div>
@@ -245,9 +245,9 @@
     <!-- STEP 5: SUCCESS STATE -->
     <div id="step-5" class="hidden space-y-5 py-2">
       <div class="text-5xl animate-bounce">🎉</div>
-      <h2 class="serif-font text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600">Yay! Thank you so much!</h2>
+      <h2 class="serif-font text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600">Thank you so much!</h2>
       <p class="text-gray-700 text-xs sm:text-sm leading-relaxed">
-        Thank you for reading this and for understanding me. It means a lot to me jud!
+        I'm just really glad na-share nako ni nimo cleanly. Thank you for listening and for taking the time to read this jud!
       </p>
 
       <!-- MESSAGE INPUT FORM -->
@@ -301,7 +301,6 @@
       playSound('chime');
     }
 
-    // SAFE AUDIO SYSTEM
     function playSound(type) {
       try {
         if (!audioCtx) {
@@ -365,7 +364,6 @@
       if (stepNumber === 4) resetNoButton();
     }
 
-    // RUNAWAY BUTTON Bounds
     const noBtn = document.getElementById('noBtn');
 
     function runaway() {
@@ -395,7 +393,7 @@
 
     function triggerYes() {
       playSound('success');
-      notifyDiscord(`🎉 **SUCCESS!** Imong crush nipislit sa **"Okay, thank you! 👍"** \n*(Gisulayan sab niya'g touch/hover ang "No" button og mga **${noButtonAttempts}** ka beses pero sige'g dagan 🤣)*`);
+      notifyDiscord(`🎉 **SUCCESS!** Imong crush nipislit sa **"Okay, noted! Haha 👍"** \n*(Gisulayan sab niya'g touch/hover ang "No comment!" button og mga **${noButtonAttempts}** ka beses pero sige'g dagan 🤣)*`);
 
       const duration = 3 * 1000;
       const animationEnd = Date.now() + duration;
@@ -473,7 +471,6 @@
       if(particles.length < 40) particles.push(new Particle(e.clientX, e.clientY));
     });
     window.addEventListener('touchmove', (e) => {
-      // Dili i-prevent default ang tibuok body touchmove para ma-scroll ang textbox sa letter step 3
       if (e.touches.length > 0 && particles.length < 30) {
         particles.push(new Particle(e.touches[0].clientX, e.touches[0].clientY));
       }
